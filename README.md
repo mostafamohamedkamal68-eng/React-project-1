@@ -1,53 +1,69 @@
- React-project-1
+Ecobazar Demo Vegetable Market
 
-This is an online vegetable shop built with React and TypeScript It displays products and supports search filters favorites, and a shopping cart It also has a separate Strapi server that provides product data
+ Project overview :
+This is a vegetable shop built with React and TypeScript. Visitors can browse vegetables and search the catalog. They can filter products and save favorites. They can also add products to a demo cart.
 
- How the app starts
+ How the app starts :
+1. index.html provides the place where the app appears.
+2. main.tsx starts React and sets up React Query.
+3. App.tsx sets up navigation.
+4. AppRoutes.tsx chooses the page that appears.
 
-1. index.html contains the place where the website appears It shows a loading message before React starts
-2. main.tsx starts React loads the styles and sets up React Query to manage data requests
-3. App.tsx sets up navigation between pages
-4. AppRoutes.tsx decides which page to show and connects the cart search and favorites to the shop
+Run npm install and then npm run dev from the project folder Start Strapi separately to load live products.
 
- Pages and navigation
+ Pages and navigation :
+The paths / and /shop show the full shop.
 
--  and /shop: the full shop page
-- products: a page that displays products from Strapi
-- header, nav and breadcrume: each link displays one part of the interface by itself
--  and add user: both send the visitor back to the shop There is no working login page
-- Any other link also redirects to the shop.
+The path /products shows products loaded from Strapi.
 
- Parts of the shop interface
+The paths /header and /nav and /breadcrumb show parts of the interface by themselves.
 
-- `EcobazarHeader.tsx contains search, the favorites button and the cart with its item count and total
-- `EcobazarNav.tsx contains the navigation links and the button that opens and closes the menu
-- `EcobazarBreadcrumb.tsx shows where the visitor is in the site such as Home then Vegetables
-- `EcobazarShop.tsx is the main part of the shop It displays products and lets visitors filter by price rating and tags sort products search and show favorites
+The login and add user paths redirect to the shop There is no working login page.
 
-On each product card visitors can add the product to their favorites or cart An out-of-stock product is marked unavailable and its add to cart button is disabled The cart calculates the item count and total but there is no real payment or order confirmation
+Other paths also redirect to the shop.
 
- Data and features
+ Parts of the shop :
+EcobazarHeader.tsx contains search and favorites and the cart.
 
-- useState: stores temporary information inside the part of the page that uses it such as whether an add-product window is open form values or whether the shop filters are visible
-- Zustand: keeps shared data used by different parts of the site such as cart items search text and favorites The data stays while the site is open but it is not saved after refreshing the page
-- Routes: choose which page appears for each link They handle navigation not user data
-- useQuery: requests the shops products from the API and tracks whether they are loading have arrived or caused an error The results are cached for five minutes
-- useEffect: is used on the products page to start loading products and in the edit form to update the name and price when a different product is selected
-- localStorage: saves products added edited or deleted in the same browser so those changes remain after refreshing the page
+EcobazarNav.tsx contains the shop navigation.
 
- Products and the API
-useProducts.ts requests products from Strapi through Axios then formats the data so the interface can display the name price image and category If Strapi is not running the shop displays a backup list of vegetables
+EcobazarBreadcrumb.tsx shows where the visitor is in the shop.
 
-The /products page users ProductsApitsx to fetch products and show a loading or error message It also lets the visitor retry the request
+EcobazarShop.tsx displays products and supports search and filters and sorting and favorites.
 
-The add edit and delete buttons are named Addapi Updateapi and Deleteapi However they do not send changes to Strapi right now they save them in the browser instead The cart is also for trying out the interface: it does not reserve stock or complete a real purchase
+Product cards let visitors add products to favorites or the cart Products without stock are marked unavailable.
 
- Server and design
+EcobazarFooter.tsx contains the footer area.
 
-The Strapi server is in a separate folder inside the project The product model contains the name price and image and there is a separate model for categories One part may need review later: the products category relationship currently points to the article model instead of the category model
+ Data and features :
+useState : stores temporary information such as filter choices and form values.
 
-The design is in index.css and tailwindStyles.ts and uses Tailwind The footer has links and a sample subscription form, but the subscription form is not connected to a real service
+Zustand : shares the cart and search and favorites across the app. This information stays while the app is open.
 
- Change made
+Routes : choose which page appears for each path.
 
-In EcobazarShop.tsx I added the missing category definition and connected it to the filter state to fix the TypeScript error The TypeScript check passed after the change
+useQuery : loads products from Strapi and keeps them cached for five minutes.
+
+useEffect : loads products on the products page and updates the edit form when another product is selected.
+
+localStorage : saves products added or edited or deleted through the local product controls.
+
+Products and APIs :
+useProducts.ts uses Axios to load products from Strapi It formats product names and prices and categories and images for the shop.
+
+If Strapi is unavailable the main shop can show backup vegetables.
+
+ProductsApi.tsx loads products for the products page and shows a loading message or an error and retry option.
+
+The add and edit and delete controls change products in the browser They do not send changes to Strapi.
+
+ Cart :
+The cart shows products and quantities and the total Visitors can change quantities or remove products.
+This is a demo cart It does not process payment or confirm a real order.
+
+ Strapi and design :
+Strapi is a separate project The shop uses it to read products Local product changes stay in the browser.
+
+The product category relationship in Strapi currently points to the article model. It may need to point to the category model later.
+
+The design uses Tailwind CSS. `index.css` loads Tailwind and `n and connected it to the filter state to fix the TypeScript error The TypeScript check passed after the change
