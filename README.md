@@ -36,6 +36,7 @@ Product cards let visitors add products to favorites or the cart Products withou
 EcobazarFooter.tsx contains the footer area.
 
  Data and features :
+ 
 useState : stores temporary information such as filter choices and form values.
 
 Zustand : shares the cart and search and favorites across the app. This information stays while the app is open.
