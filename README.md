@@ -1,6 +1,4 @@
  React-project-1
-React-project-1ript نجح بعد التعديل. 
-Project overview
 
 This is an online vegetable shop built with React and TypeScript It displays products and supports search filters favorites, and a shopping cart It also has a separate Strapi server that provides product data
 
